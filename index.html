@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CatchCo — Transport, Trap &amp; Auction Big Game | Leakey, Texas</title>
+
+  <!-- Fonts (kept your vibe, refined the hierarchy) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #070707;
+      --bg-2:#0b0b0b;
+      --panel:#0e0e0e;
+      --ink:#f5f2ea;
+      --muted:#bdb6aa;
+      --muted2:#8f877a;
+
+      /* luxury + rugged accents */
+      --gold:#caa76a;
+      --gold2:#e0c28a;
+      --rust:#b65a2a;
+      --sand:#d7c39e;
+
+      --stroke: rgba(245,242,234,.10);
+      --stroke2: rgba(245,242,234,.18);
+      --shadow: 0 18px 70px rgba(0,0,0,.55);
+      --shadow2: 0 10px 30px rgba(0,0,0,.45);
+
+      --radius: 22px;
+      --radius2: 16px;
+
+      --serif: "Cormorant Garamond", serif;
+      --sans: "Outfit", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family:var(--sans);
+      background:
+        radial-gradient(1200px 800px at 20% 10%, rgba(202,167,106,.10), transparent 55%),
+        radial-gradient(900px 700px at 90% 40%, rgba(182,90,42,.10), transparent 58%),
+        radial-gradient(900px 700px at 55% 110%, rgba(202,167,106,.08), transparent 60%),
+        linear-gradient(180deg, #050505 0%, #070707 30%, #050505 100%);
+      overflow-x:hidden;
+    }
+
+    /* Subtle “African-inspired” texture: geometric bands + noise.
+       (No cultural “mask” cliché — this is pattern + material.) */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:-20%;
+      pointer-events:none;
+      background:
+        /* geometric banding */
+        repeating-linear-gradient(
+          135deg,
+          rgba(245,242,234,.035) 0px,
+          rgba(245,242,234,.035) 1px,
+          transparent 1px,
+          transparent 13px
+        ),
+        repeating-linear-gradient(
+          45deg,
+          rgba(202,167,106,.030) 0px,
+          rgba(202,167,106,.030) 1px,
+          transparent 1px,
+          transparent 18px
+        );
+      opacity:.55;
+      mix-blend-mode: overlay;
+      filter: blur(.2px);
+      transform: translateZ(0);
+    }
+
+    /* Film-grain */
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.20'/%3E%3C/svg%3E");
+      opacity:.12;
+      mix-blend-mode: soft-light;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    .container{
+      width:min(1160px, calc(100% - 48px));
+      margin:0 auto;
+    }
+
+    /* =======================
+       Header
+    ======================= */
+    .site-header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(14px);
+      background: rgba(7,7,7,.55);
+      border-bottom: 1px solid rgba(245,242,234,.08);
+    }
+    .header-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:16px 0;
+    }
+
+    .logo{
+      font-family:var(--serif);
+      letter-spacing:.06em;
+      font-weight:700;
+      font-size:26px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      text-transform:uppercase;
+    }
+    .logo-mark{
+      width:14px;height:14px;
+      border-radius:3px;
+      background: linear-gradient(145deg, var(--gold), var(--rust));
+      box-shadow: 0 10px 25px rgba(202,167,106,.25);
+      transform: rotate(12deg);
+    }
+
+    .main-nav{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      padding:10px 14px;
+      border:1px solid rgba(245,242,234,.10);
+      border-radius:999px;
+      background: rgba(14,14,14,.45);
+      box-shadow: var(--shadow2);
+    }
+    .main-nav a{
+      font-size:14px;
+      letter-spacing:.02em;
+      color: rgba(245,242,234,.78);
+      padding:8px 10px;
+      border-radius:999px;
+      transition: transform .15s ease, background .2s ease, color .2s ease;
+      position:relative;
+      white-space:nowrap;
+    }
+    .main-nav a:hover{
+      color: rgba(245,242,234,.95);
+      background: rgba(245,242,234,.06);
+      transform: translateY(-1px);
+    }
+    .main-nav a.active{
+      color: rgba(245,242,234,.98);
+      background:
+        linear-gradient(90deg, rgba(202,167,106,.22), rgba(182,90,42,.14));
+      border:1px solid rgba(202,167,106,.18);
+    }
+
+    .cart-link{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(245,242,234,.12);
+      background: rgba(14,14,14,.55);
+      box-shadow: var(--shadow2);
+      transition: transform .15s ease, border-color .2s ease;
+    }
+    .cart-link:hover{
+      transform: translateY(-1px);
+      border-color: rgba(202,167,106,.35);
+    }
+    .cart-icon{
+      font-size:16px;
+      filter: saturate(.9);
+    }
+    .cart-count{
+      min-width:26px;
+      height:26px;
+      display:grid;
+      place-items:center;
+      font-size:13px;
+      font-weight:600;
+      border-radius:999px;
+      color:#0a0a0a;
+      background: linear-gradient(145deg, var(--gold2), var(--gold));
+      box-shadow: 0 10px 20px rgba(202,167,106,.25);
+    }
+
+    /* =======================
+       Hero — Cattle shields (portrait, whole image)
+    ======================= */
+    .hero{
+      position:relative;
+      padding: clamp(32px, 5vw, 56px) 0;
+    }
+
+    .hero-wrap{
+      position:relative;
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap: clamp(28px, 4vw, 48px);
+      align-items:center;
+      justify-content:center;
+    }
+
+    .hero-card{ display:none; }
+
+    .hero-content{
+      padding: 0;
+      max-width: 560px;
+      position:relative;
+    }
+
+    /* Portrait image: show whole pic, not full screen */
+    .hero-image-wrap{
+      max-width: min(380px, 42vw);
+      flex-shrink: 0;
+    }
+    .hero-image-wrap img{
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(245,242,234,.1);
+    }
+
+    .hero-tagline{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      margin:0 0 18px;
+      font-size:13px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color: rgba(245,242,234,.74);
+    }
+    .tag-chip{
+      width:10px;height:10px;
+      border-radius:2px;
+      background: linear-gradient(145deg, var(--gold), var(--rust));
+      box-shadow: 0 10px 22px rgba(182,90,42,.18);
+      transform: rotate(12deg);
+    }
+
+    .hero h1{
+      font-family:var(--serif);
+      font-weight:700;
+      letter-spacing:.01em;
+      line-height:1.1;
+      margin:0 0 12px;
+      font-size: clamp(36px, 4.2vw, 56px);
+      color: var(--ink);
+      text-shadow: none;
+    }
+    .hero h1 .hero-sub{
+      display:block;
+      font-size: clamp(18px, 2.2vw, 26px);
+      font-weight:600;
+      color: var(--gold2);
+      margin-top:6px;
+    }
+    .hero-desc{
+      margin:0 0 26px;
+      max-width: 52ch;
+      color: var(--muted);
+      line-height:1.6;
+      font-size:16px;
+      text-shadow: none;
+    }
+
+    .cta-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      align-items:center;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-weight:600;
+      letter-spacing:.02em;
+      border: 1px solid transparent;
+      transition: transform .15s ease, filter .2s ease, background .2s ease, border-color .2s ease;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn:active{ transform: translateY(0px); }
+
+    .btn-primary{
+      color:#0a0a0a;
+      background: linear-gradient(145deg, var(--gold2), var(--gold));
+      box-shadow: 0 14px 30px rgba(202,167,106,.22);
+    }
+    .btn-primary:hover{ filter: brightness(1.03); }
+
+    .btn-secondary{
+      color: rgba(245,242,234,.92);
+      background: rgba(245,242,234,.06);
+      border-color: rgba(245,242,234,.16);
+    }
+    .btn-secondary:hover{
+      border-color: rgba(202,167,106,.35);
+      background: rgba(245,242,234,.08);
+    }
+
+    .micro{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-top:22px;
+      color: rgba(245,242,234,.66);
+      font-size:13px;
+      letter-spacing:.02em;
+    }
+    .micro strong{
+      color: rgba(245,242,234,.92);
+      font-weight:600;
+    }
+    .divider-dot{
+      width:4px;height:4px;border-radius:999px;background:rgba(245,242,234,.25);
+    }
+
+    /* Hero side panel — hidden when using photo hero */
+    .hero-visual{
+      display:none;
+    }
+    .hero-visual .stamp{
+      position:absolute;
+      left:20px;
+      top:20px;
+      padding:10px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(245,242,234,.16);
+      background: rgba(7,7,7,.55);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow2);
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+    .stamp .kicker{
+      font-size:12px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color: rgba(245,242,234,.70);
+    }
+    .stamp .big{
+      font-family:var(--serif);
+      font-size:20px;
+      letter-spacing:.04em;
+      font-weight:700;
+      color: rgba(245,242,234,.95);
+    }
+
+    /* =======================
+       Sections
+    ======================= */
+    section{
+      padding: 44px 0;
+    }
+    .section-title{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:18px;
+      margin-bottom:18px;
+    }
+    h2{
+      margin:0;
+      font-family:var(--serif);
+      font-size: clamp(26px, 2.4vw, 38px);
+      letter-spacing:.01em;
+    }
+    .subhead{
+      margin:0;
+      color: rgba(245,242,234,.70);
+      max-width:60ch;
+      line-height:1.6;
+      font-size:15px;
+    }
+
+    /* Cards */
+    .card{
+      border-radius: var(--radius2);
+      border: 1px solid rgba(245,242,234,.10);
+      background: rgba(14,14,14,.55);
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+    }
+
+    /* Categories */
+    .category-grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:16px;
+      margin-top: 18px;
+    }
+    .category-card{
+      grid-column: span 4;
+      padding:18px 18px 16px;
+      position:relative;
+      transition: transform .15s ease, border-color .2s ease, background .2s ease;
+      background:
+        radial-gradient(500px 220px at 20% 10%, rgba(202,167,106,.10), transparent 55%),
+        rgba(14,14,14,.52);
+    }
+    .category-card:hover{
+      transform: translateY(-2px);
+      border-color: rgba(202,167,106,.28);
+      background:
+        radial-gradient(600px 260px at 20% 10%, rgba(202,167,106,.14), transparent 58%),
+        rgba(14,14,14,.58);
+    }
+    .category-icon{
+      width:42px;height:42px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      font-size:18px;
+      background:
+        linear-gradient(145deg, rgba(202,167,106,.18), rgba(182,90,42,.10));
+      border:1px solid rgba(245,242,234,.12);
+      box-shadow: 0 14px 28px rgba(0,0,0,.35);
+      margin-bottom:12px;
+    }
+    .category-card h3{
+      margin:0 0 8px;
+      font-size:16px;
+      letter-spacing:.02em;
+      color: rgba(245,242,234,.92);
+    }
+    .category-card p{
+      margin:0;
+      color: rgba(245,242,234,.70);
+      line-height:1.55;
+      font-size:14px;
+    }
+
+    /* Featured Products */
+    .product-grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:16px;
+      margin-top: 18px;
+    }
+    .product-card{
+      grid-column: span 4;
+      padding: 18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      position:relative;
+      background:
+        radial-gradient(600px 220px at 20% 15%, rgba(182,90,42,.10), transparent 58%),
+        rgba(14,14,14,.50);
+      transition: transform .15s ease, border-color .2s ease, background .2s ease;
+    }
+    .product-card:hover{
+      transform: translateY(-2px);
+      border-color: rgba(245,242,234,.18);
+      background:
+        radial-gradient(700px 260px at 20% 15%, rgba(182,90,42,.13), transparent 60%),
+        rgba(14,14,14,.56);
+    }
+    .product-top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .badge{
+      font-size:12px;
+      letter-spacing:.10em;
+      text-transform:uppercase;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(202,167,106,.22);
+      background: rgba(202,167,106,.10);
+      color: rgba(245,242,234,.82);
+    }
+    .price{
+      font-weight:700;
+      letter-spacing:.02em;
+      color: rgba(245,242,234,.95);
+    }
+    .product-card h3{
+      margin:0;
+      font-size:18px;
+      font-weight:600;
+      letter-spacing:.01em;
+    }
+    .product-card p{
+      margin:0;
+      color: rgba(245,242,234,.70);
+      line-height:1.55;
+      font-size:14px;
+      flex:1;
+    }
+
+    /* About */
+    .about-inner{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    .about-text.card{
+      padding:22px;
+      background:
+        radial-gradient(700px 260px at 20% 20%, rgba(202,167,106,.10), transparent 60%),
+        rgba(14,14,14,.55);
+    }
+    .about-text p{
+      margin:12px 0 18px;
+      color: rgba(245,242,234,.74);
+      line-height:1.7;
+    }
+    .about-stats{
+      display:grid;
+      gap:16px;
+    }
+    .stat{
+      padding:18px;
+      border-radius: var(--radius2);
+      border:1px solid rgba(245,242,234,.10);
+      background:
+        linear-gradient(180deg, rgba(14,14,14,.60), rgba(10,10,10,.70));
+      box-shadow: var(--shadow2);
+      position:relative;
+      overflow:hidden;
+    }
+    .stat::before{
+      content:"";
+      position:absolute;
+      inset:-40px;
+      background: radial-gradient(260px 160px at 20% 20%, rgba(202,167,106,.18), transparent 70%);
+      opacity:.65;
+    }
+    .stat .stat-num{
+      display:block;
+      font-family:var(--serif);
+      font-weight:700;
+      font-size:22px;
+      letter-spacing:.03em;
+      color: rgba(245,242,234,.94);
+      position:relative;
+      z-index:1;
+    }
+    .stat{
+      color: rgba(245,242,234,.68);
+      letter-spacing:.02em;
+      position:relative;
+      z-index:1;
+    }
+
+    /* Contact */
+    .contact .contact-intro{
+      margin: 10px 0 18px;
+      color: rgba(245,242,234,.70);
+      line-height:1.6;
+    }
+    .contact-grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:16px;
+    }
+    .contact-block{
+      grid-column: span 3;
+      padding:18px;
+      border-radius: var(--radius2);
+      border:1px solid rgba(245,242,234,.10);
+      background: rgba(14,14,14,.50);
+      box-shadow: var(--shadow2);
+    }
+    .contact-block strong{
+      display:block;
+      font-size:12px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color: rgba(245,242,234,.70);
+      margin-bottom:8px;
+    }
+    .contact-block span,
+    .contact-block a{
+      display:block;
+      color: rgba(245,242,234,.92);
+      font-weight:500;
+      letter-spacing:.01em;
+    }
+    .contact-block a:hover{
+      color: rgba(224,194,138,.95);
+    }
+
+    /* Footer */
+    .site-footer{
+      padding: 36px 0 46px;
+      border-top:1px solid rgba(245,242,234,.08);
+      background: rgba(5,5,5,.55);
+    }
+    .footer-inner{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:22px;
+      flex-wrap:wrap;
+    }
+    .footer-brand{
+      font-family:var(--serif);
+      font-weight:700;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-size:20px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .footer-links{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      color: rgba(245,242,234,.76);
+    }
+    .footer-links a{
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(245,242,234,.10);
+      background: rgba(14,14,14,.40);
+      transition: border-color .2s ease, transform .15s ease;
+    }
+    .footer-links a:hover{
+      transform: translateY(-1px);
+      border-color: rgba(202,167,106,.30);
+    }
+    .footer-copy{
+      margin: 14px 0 0;
+      color: rgba(245,242,234,.55);
+      max-width: 70ch;
+      line-height:1.6;
+      font-size:13px;
+    }
+
+    /* =======================
+       Responsive
+    ======================= */
+    @media (max-width: 980px){
+      .main-nav{ display:none; } /* clean mobile header; add burger later if you want */
+      .hero-wrap{ grid-template-columns: 1fr; text-align: center; }
+      .hero-content{ margin-inline: auto; }
+      .hero-image-wrap{ max-width: 280px; margin: 0 auto; order: -1; }
+      .cta-row{ justify-content: center; }
+      .micro{ justify-content: center; }
+      .category-card{ grid-column: span 6; }
+      .product-card{ grid-column: span 6; }
+      .about-inner{ grid-template-columns: 1fr; }
+      .contact-block{ grid-column: span 6; }
+    }
+    @media (max-width: 560px){
+      .container{ width:min(1160px, calc(100% - 32px)); }
+      .category-card{ grid-column: span 12; }
+      .product-card{ grid-column: span 12; }
+      .contact-block{ grid-column: span 12; }
+    }
+
+    /* Accessibility */
+    :focus-visible{
+      outline: 2px solid rgba(224,194,138,.75);
+      outline-offset: 3px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="CatchCo Home">
+        <span class="logo-mark" aria-hidden="true"></span>
+        CatchCo
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a href="shop.html#cart" class="cart-link" id="cartLink" aria-label="View cart">
+        <span class="cart-icon" aria-hidden="true">🛒</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div class="hero-content">
+          <p class="hero-tagline">
+            <span class="tag-chip" aria-hidden="true"></span>
+            CatchCo Shields — Leakey, Texas
+          </p>
+
+          <h1>TOUGH. RELIABLE.<span class="hero-sub">Cattle Shields — Ultimate Protection.</span></h1>
+
+          <p class="hero-desc">
+            Herding shields and equipment for moving big game — axis, blackbuck, bison, buffalo, yaks. Plus transport, trap, and auction. One source.
+          </p>
+
+          <div class="cta-row">
+            <a href="shop.html" class="btn btn-primary">Shop Equipment</a>
+            <a href="#contact" class="btn btn-secondary">Get in touch</a>
+          </div>
+
+          <div class="micro" aria-label="Service highlights">
+            <span><strong>Ranch-ready</strong> shields &amp; panels</span>
+            <span class="divider-dot" aria-hidden="true"></span>
+            <span><strong>Transport</strong> trap &amp; auction</span>
+            <span class="divider-dot" aria-hidden="true"></span>
+            <span><strong>Leakey</strong> Texas</span>
+          </div>
+        </div>
+        <div class="hero-image-wrap">
+          <img src="images/hero.png" alt="CatchCo cattle shields — tough, reliable protection for ranch and big game">
+        </div>
+      </div>
+    </section>
+
+    <section class="categories" id="categories">
+      <div class="container">
+        <div class="section-title">
+          <h2>Equipment we sell</h2>
+          <p class="subhead">Heavy-duty gear that holds up when animals don’t politely cooperate.</p>
+        </div>
+
+        <div class="category-grid">
+          <a href="shop.html?cat=gates" class="card category-card">
+            <span class="category-icon" aria-hidden="true">🚧</span>
+            <h3>Gates &amp; Pen Panels</h3>
+            <p>Gates, loading ramps, pen panels, and enclosure panels built for big game.</p>
+          </a>
+
+          <a href="shop.html?cat=shields" class="card category-card">
+            <span class="category-icon" aria-hidden="true">🛡️</span>
+            <h3>Shields &amp; Herding</h3>
+            <p>Herding shields and handling panels for moving and sorting animals.</p>
+          </a>
+
+          <a href="shop.html?cat=plastics" class="card category-card">
+            <span class="category-icon" aria-hidden="true">📦</span>
+            <h3>Heavy Plastics</h3>
+            <p>Liners, barriers, and heavy-duty plastics for pens and containment.</p>
+          </a>
+
+          <a href="shop.html?cat=capture" class="card category-card">
+            <span class="category-icon" aria-hidden="true">🕸️</span>
+            <h3>Drop Nets &amp; Slam Locks</h3>
+            <p>Capture equipment for trapping and securing big game without drama.</p>
+          </a>
+
+          <a href="shop.html?cat=cameras" class="card category-card">
+            <span class="category-icon" aria-hidden="true">📷</span>
+            <h3>Camera Systems</h3>
+            <p>Monitoring systems for pens, ranch security, and after-hours peace of mind.</p>
+          </a>
+
+          <a href="shop.html?cat=handling" class="card category-card">
+            <span class="category-icon" aria-hidden="true">⛓️</span>
+            <h3>Handling Hardware</h3>
+            <p>Slam locks, hinges, latches, and rugged pieces that quietly do the hard work.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured">
+      <div class="container">
+        <div class="section-title">
+          <h2>Featured products</h2>
+          <p class="subhead">A few staples ranchers reach for first.</p>
+        </div>
+
+        <div class="product-grid" id="featuredProducts">
+          <!-- If your script fills this, it will inherit the styling.
+               If not, these placeholders keep the layout looking expensive. -->
+          <article class="card product-card">
+            <div class="product-top">
+              <span class="badge">Featured</span>
+              <span class="price">$—</span>
+            </div>
+            <h3>Heavy-Duty Pen Panel</h3>
+            <p>Modular, tough, and built to take hits. Ideal for sorting and containment lanes.</p>
+            <a class="btn btn-secondary" href="shop.html">View in shop</a>
+          </article>
+
+          <article class="card product-card">
+            <div class="product-top">
+              <span class="badge">Featured</span>
+              <span class="price">$—</span>
+            </div>
+            <h3>Herding Shield Kit</h3>
+            <p>Move animals cleanly and safely with better control and less stress.</p>
+            <a class="btn btn-secondary" href="shop.html">View in shop</a>
+          </article>
+
+          <article class="card product-card">
+            <div class="product-top">
+              <span class="badge">Featured</span>
+              <span class="price">$—</span>
+            </div>
+            <h3>Drop Net System</h3>
+            <p>Reliable capture gear designed for real-world setups, not brochure photos.</p>
+            <a class="btn btn-secondary" href="shop.html">View in shop</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-inner">
+        <div class="card about-text">
+          <h2>Africa in Texas</h2>
+          <p>
+            Based in <strong>Leakey, Texas</strong>, CatchCo does two things well:
+            we <strong>transport, trap, and auction</strong> big game exotic wildlife—axis, blackbuck,
+            bison, buffalo, yaks, and more.
+          </p>
+          <p>
+            Then we sell the <strong>equipment</strong> ranchers use every day: gates, heavy plastics,
+            herding shields, camera systems, drop nets, slam locks, and pen panels. Same team. Same standards.
+          </p>
+          <a href="#contact" class="btn btn-primary">Get in touch</a>
+        </div>
+
+        <div class="about-stats">
+          <div class="stat">
+            <span class="stat-num">Leakey</span>
+            Texas
+          </div>
+          <div class="stat">
+            <span class="stat-num">Transport</span>
+            Trap &amp; Auction
+          </div>
+          <div class="stat">
+            <span class="stat-num">Equipment</span>
+            Gates, Shields, Nets, Cameras
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-title">
+          <h2>Contact us</h2>
+          <p class="subhead">Transport, trap, auction — or equipment. We’re here to help.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-block">
+            <strong>Location</strong>
+            <span>Leakey, Texas</span>
+          </div>
+          <div class="contact-block">
+            <strong>Phone</strong>
+            <a href="tel:+15309349337">(530) 934-9337</a>
+          </div>
+          <div class="contact-block">
+            <strong>Email</strong>
+            <a href="mailto:support@catchco.com">support@catchco.com</a>
+          </div>
+          <div class="contact-block">
+            <strong>Hours</strong>
+            <span>Mon–Fri 8am–6pm CT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">
+          <span class="logo-mark" aria-hidden="true"></span>
+          CatchCo
+        </div>
+        <p class="footer-copy">
+          © CatchCo. Leakey, Texas. Transport, trap, auction &amp; equipment for big game. Mock-up for client presentation.
+        </p>
+      </div>
+
+      <div class="footer-links" aria-label="Footer links">
+        <a href="shop.html">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
