@@ -417,6 +417,9 @@
     .category-card{
       grid-column: span 4;
       padding:18px 18px 16px;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
       position:relative;
       transition: transform .15s ease, border-color .2s ease, background .2s ease;
       background:
@@ -453,9 +456,10 @@
       color: rgba(245,242,234,.70);
       line-height:1.55;
       font-size:14px;
+      flex:1;
     }
 
-    /* Featured Products */
+    /* Featured Products — same layout as shop: square image slot + info */
     .product-grid{
       display:grid;
       grid-template-columns: repeat(12, 1fr);
@@ -464,15 +468,43 @@
     }
     .product-card{
       grid-column: span 4;
-      padding: 18px;
+      padding: 0;
       display:flex;
       flex-direction:column;
-      gap:12px;
+      gap:0;
       position:relative;
+      overflow:hidden;
       background:
         radial-gradient(600px 220px at 20% 15%, rgba(182,90,42,.10), transparent 58%),
         rgba(14,14,14,.50);
       transition: transform .15s ease, border-color .2s ease, background .2s ease;
+    }
+    /* Square image slot — same shape and size for every product (match shop) */
+    .product-card .product-image{
+      position:relative;
+      width: 100%;
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: rgba(10,10,10,.8);
+      flex-shrink: 0;
+    }
+    .product-card .product-image img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    /* Placeholder when no img (e.g. static featured cards) */
+    .product-card .product-image:empty{
+      background: linear-gradient(135deg, rgba(202,167,106,.12) 0%, rgba(182,90,42,.08) 100%);
+    }
+    .product-card .product-info{
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
     }
     .product-card:hover{
       transform: translateY(-2px);
@@ -507,6 +539,7 @@
       font-size:18px;
       font-weight:600;
       letter-spacing:.01em;
+      color: rgba(245,242,234,.94);
     }
     .product-card p{
       margin:0;
@@ -801,36 +834,44 @@
         </div>
 
         <div class="product-grid" id="featuredProducts">
-          <!-- If your script fills this, it will inherit the styling.
-               If not, these placeholders keep the layout looking expensive. -->
+          <!-- Same structure as shop: square image slot + product-info -->
           <article class="card product-card">
-            <div class="product-top">
-              <span class="badge">Featured</span>
-              <span class="price">$—</span>
+            <div class="product-image" aria-hidden="true"></div>
+            <div class="product-info">
+              <div class="product-top">
+                <span class="badge">Featured</span>
+                <span class="price">$—</span>
+              </div>
+              <h3>Heavy-Duty Pen Panel</h3>
+              <p>Modular, tough, and built to take hits. Ideal for sorting and containment lanes.</p>
+              <a class="btn btn-secondary" href="shop.html">View in shop</a>
             </div>
-            <h3>Heavy-Duty Pen Panel</h3>
-            <p>Modular, tough, and built to take hits. Ideal for sorting and containment lanes.</p>
-            <a class="btn btn-secondary" href="shop.html">View in shop</a>
           </article>
 
           <article class="card product-card">
-            <div class="product-top">
-              <span class="badge">Featured</span>
-              <span class="price">$—</span>
+            <div class="product-image" aria-hidden="true"></div>
+            <div class="product-info">
+              <div class="product-top">
+                <span class="badge">Featured</span>
+                <span class="price">$—</span>
+              </div>
+              <h3>Herding Shield Kit</h3>
+              <p>Move animals cleanly and safely with better control and less stress.</p>
+              <a class="btn btn-secondary" href="shop.html">View in shop</a>
             </div>
-            <h3>Herding Shield Kit</h3>
-            <p>Move animals cleanly and safely with better control and less stress.</p>
-            <a class="btn btn-secondary" href="shop.html">View in shop</a>
           </article>
 
           <article class="card product-card">
-            <div class="product-top">
-              <span class="badge">Featured</span>
-              <span class="price">$—</span>
+            <div class="product-image" aria-hidden="true"></div>
+            <div class="product-info">
+              <div class="product-top">
+                <span class="badge">Featured</span>
+                <span class="price">$—</span>
+              </div>
+              <h3>Drop Net System</h3>
+              <p>Reliable capture gear designed for real-world setups, not brochure photos.</p>
+              <a class="btn btn-secondary" href="shop.html">View in shop</a>
             </div>
-            <h3>Drop Net System</h3>
-            <p>Reliable capture gear designed for real-world setups, not brochure photos.</p>
-            <a class="btn btn-secondary" href="shop.html">View in shop</a>
           </article>
         </div>
       </div>
